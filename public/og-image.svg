@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#09090B" />
+  <line x1="80" y1="120" x2="1120" y2="120" stroke="#F4F2EE" stroke-opacity="0.14" />
+  <line x1="80" y1="520" x2="1120" y2="520" stroke="#F4F2EE" stroke-opacity="0.14" />
+  <text x="80" y="96" fill="#9A958B" font-family="ui-monospace, monospace" font-size="14" letter-spacing="3">SY // ISSUE 04 — 2026</text>
+  <text x="80" y="310" fill="#F4F2EE" font-family="Space Grotesk, system-ui, sans-serif" font-size="118" font-weight="700" letter-spacing="-4">Sandeep</text>
+  <text x="595" y="310" fill="#FF7A59" font-family="Instrument Serif, Georgia, serif" font-size="136" font-style="italic">Yalla.</text>
+  <text x="80" y="405" fill="#CBC6BC" font-family="Inter, system-ui, sans-serif" font-size="26">AI/ML Engineer &amp; Full-Stack Developer — Parul University</text>
+</svg>
