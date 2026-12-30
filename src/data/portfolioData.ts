@@ -26,6 +26,11 @@ export interface ProjectScreenshot {
   caption: string;
 }
 
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
 export interface ProjectItem {
   id: 'skill-sense-ai' | 'visa-ai' | 'metroflownet';
   index: string;
@@ -38,6 +43,7 @@ export interface ProjectItem {
   objective: string;
   architectureSummary: string;
   contribution: string;
+  metrics: ProjectMetric[];
   features: string[];
   technologies: string[];
   accent: 'electric' | 'lavender';
@@ -282,6 +288,11 @@ export const PROJECTS: ProjectItem[] = [
       'User skill inputs → React frontend UI → Structured data pipeline (100+ test cases) → Feature engineering & Python ML model (+15% performance) → Recommendation output (+25% quality).',
     contribution:
       'Developed the Python ML pipeline, built structured data processing handling 100+ test cases, engineered features improving model performance by 15%, and integrated a React-based frontend interface.',
+    metrics: [
+      { value: '+25%', label: 'Recommendations' },
+      { value: '100+', label: 'Test Cases' },
+      { value: '+15%', label: 'Model Lift' },
+    ],
     features: [
       'Improved recommendations by 25% using Python & ML',
       'Structured data pipelines handling 100+ test cases',
@@ -313,6 +324,11 @@ export const PROJECTS: ProjectItem[] = [
       'Application submissions (10,000+) → Management & tracking UI → Automated document verification & validation → ML prediction pipeline → Relational SQL store → Real-time status & outcome.',
     contribution:
       'Worked on end-to-end application development and workflow automation, implementing automated document verification, real-time status tracking, and streamlined data validation.',
+    metrics: [
+      { value: '10,000+', label: 'Applications' },
+      { value: '+30%', label: 'Data Accuracy' },
+      { value: '50–60%', label: 'Time Reduced' },
+    ],
     features: [
       'Handles 10,000+ visa applications efficiently',
       'Improved data accuracy by 30% via validation',
@@ -324,8 +340,8 @@ export const PROJECTS: ProjectItem[] = [
     thumbnailType: 'visa',
     screenshots: [],
     githubUrl: 'https://github.com/sandeepyalla2005/AI-Enabled-Visa-Status-Prediction-and-Processing-Time-Estimator',
-    liveUrl: '',
-    note: 'Add verified live demo link and screenshots inside src/data/portfolioData.ts.',
+    liveUrl: 'https://ai-enabled-visa-status-prediction-and-tw03.onrender.com',
+    note: 'Live deployment hosted on Render (cold-start may take a few seconds).',
   },
   {
     id: 'metroflownet',
@@ -344,6 +360,11 @@ export const PROJECTS: ProjectItem[] = [
       'Historical smart-card transactions → Automated OD Matrix Generation pipeline → Temporal, spatial & contextual extractors → Adaptive Feature Fusion Network → OD passenger flow forecast.',
     contribution:
       'Developed the OD passenger flow prediction system, designed the Adaptive Feature Fusion Network integrating temporal, spatial, and contextual features, and built the automated OD Matrix Generation pipeline.',
+    metrics: [
+      { value: 'OD Matrix', label: 'Auto Pipeline' },
+      { value: '3-Signal', label: 'Feature Fusion' },
+      { value: 'Smart-Card', label: 'Transit Data' },
+    ],
     features: [
       'OD passenger flow prediction for metro networks',
       'Adaptive Feature Fusion (temporal, spatial, contextual)',

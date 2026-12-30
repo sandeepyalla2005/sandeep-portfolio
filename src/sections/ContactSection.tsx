@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import {
   ArrowUpRight,
+  Check,
   CheckCircle2,
   Code2,
+  Copy,
   Download,
   Github,
   Linkedin,
@@ -34,6 +36,18 @@ export default function ContactSection({
 }: ContactSectionProps) {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_META.email);
+      setCopied(true);
+      onNotice(`Copied email: ${SITE_META.email}`);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      onNotice(`Email: ${SITE_META.email}`);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -129,6 +143,26 @@ export default function ContactSection({
                   </button>
                 );
               })}
+
+              <div className="flex max-w-md items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-studio-lineStrong bg-studio-surface px-4 py-3 text-xs font-semibold text-ink-950 transition-colors hover:border-electric-500 hover:text-electric-700"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                      Email Copied!
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 text-electric-600" />
+                      Copy Email Address
+                    </>
+                  )}
+                </button>
+              </div>
 
               <button
                 type="button"

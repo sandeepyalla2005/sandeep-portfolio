@@ -196,10 +196,19 @@ export default function HeroSection({
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
         {/* LEFT SIDE: Restored Original Display Name + Role + Intro */}
         <div className="flex flex-col items-start">
-          <div className="hero-greeting inline-flex items-center gap-2.5 rounded-full border border-electric-200 bg-studio-surface/90 px-4 py-1.5 shadow-sm backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-electric-600 shadow-[0_0_8px_rgba(37,99,235,0.65)]" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-electric-700">
-              {SITE_META.heroGreeting}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="hero-greeting inline-flex items-center gap-2.5 rounded-full border border-electric-200 bg-studio-surface/90 px-4 py-1.5 shadow-sm backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-electric-600 shadow-[0_0_8px_rgba(37,99,235,0.65)]" />
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-electric-700">
+                {SITE_META.heroGreeting}
+              </span>
+            </div>
+            <span className="hero-greeting inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-700">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+              </span>
+              Open to AI/ML Roles
             </span>
           </div>
 

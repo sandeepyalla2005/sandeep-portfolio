@@ -182,7 +182,32 @@ export default function ProjectsSection({
                       {project.shortIntro}
                     </p>
 
-                    <ul className="mt-5 space-y-2.5 rounded-2xl border border-studio-line bg-studio-canvas p-4">
+                    {/* Verified Resume Metric Callouts */}
+                    {project.metrics.length > 0 && (
+                      <div className="mt-5 grid grid-cols-3 gap-2.5">
+                        {project.metrics.map((metric) => (
+                          <div
+                            key={metric.label}
+                            className="rounded-xl border border-studio-line bg-studio-canvas px-3 py-2.5"
+                          >
+                            <p
+                              className={`font-display text-lg font-bold tracking-tight sm:text-xl ${
+                                project.accent === 'lavender'
+                                  ? 'text-lavender-600'
+                                  : 'text-electric-600'
+                              }`}
+                            >
+                              {metric.value}
+                            </p>
+                            <p className="mt-0.5 truncate font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-500">
+                              {metric.label}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <ul className="mt-4 space-y-2.5 rounded-2xl border border-studio-line bg-studio-canvas p-4">
                       {project.features.map((feat) => (
                         <li
                           key={feat}

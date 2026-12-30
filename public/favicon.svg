@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#09090B" />
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#27272F" stroke-width="2" />
-  <circle cx="49" cy="15" r="4" fill="#FF5C35" />
+  <rect width="64" height="64" rx="16" fill="#111318" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#2563EB" stroke-opacity="0.45" stroke-width="2" />
+  <circle cx="50" cy="14" r="4" fill="#2563EB" />
   <text
-    x="29"
+    x="30"
     y="42"
     text-anchor="middle"
-    fill="#F4F2EE"
+    fill="#FAF9F7"
     font-family="Space Grotesk, system-ui, sans-serif"
     font-size="25"
     font-weight="700"

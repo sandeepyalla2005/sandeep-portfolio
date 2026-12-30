@@ -1,9 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#09090B" />
-  <line x1="80" y1="120" x2="1120" y2="120" stroke="#F4F2EE" stroke-opacity="0.14" />
-  <line x1="80" y1="520" x2="1120" y2="520" stroke="#F4F2EE" stroke-opacity="0.14" />
-  <text x="80" y="96" fill="#9A958B" font-family="ui-monospace, monospace" font-size="14" letter-spacing="3">SY // ISSUE 04 — 2026</text>
-  <text x="80" y="310" fill="#F4F2EE" font-family="Space Grotesk, system-ui, sans-serif" font-size="118" font-weight="700" letter-spacing="-4">Sandeep</text>
-  <text x="595" y="310" fill="#FF7A59" font-family="Instrument Serif, Georgia, serif" font-size="136" font-style="italic">Yalla.</text>
-  <text x="80" y="405" fill="#CBC6BC" font-family="Inter, system-ui, sans-serif" font-size="26">AI/ML Engineer &amp; Full-Stack Developer — Parul University</text>
+  <rect width="1200" height="630" fill="#FAF9F7" />
+  <g stroke="#E2E0D8" stroke-width="1">
+    <line x1="0" y1="140" x2="1200" y2="140" />
+    <line x1="0" y1="490" x2="1200" y2="490" />
+    <line x1="80" y1="0" x2="80" y2="630" />
+    <line x1="1120" y1="0" x2="1120" y2="630" />
+  </g>
+  <rect x="80" y="64" width="240" height="36" rx="18" fill="#EFF4FF" stroke="#BFDBFE" />
+  <circle cx="102" cy="82" r="5" fill="#2563EB" />
+  <text x="118" y="87" fill="#1D4ED8" font-family="ui-monospace, monospace" font-size="14" font-weight="600" letter-spacing="1.5">
+    PORTFOLIO // 2026
+  </text>
+  <text x="80" y="255" fill="#111318" font-family="Space Grotesk, system-ui, sans-serif" font-size="94" font-weight="700" letter-spacing="-3">
+    SAI SANDEEP
+  </text>
+  <text x="80" y="362" fill="#2563EB" font-family="Space Grotesk, system-ui, sans-serif" font-size="94" font-weight="700" letter-spacing="-3">
+    YALLA
+  </text>
+  <text x="80" y="438" fill="#4E5566" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="500">
+    AI/ML Engineer &amp; Software Developer · Parul University
+  </text>
+  <text x="80" y="548" fill="#646B7D" font-family="ui-monospace, monospace" font-size="16">
+    Skill Sense AI · AI-Based Visa Approval Prediction · MetroFlowNet
+  </text>
 </svg>

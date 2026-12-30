@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Github, X } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Github, Sliders, X } from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
 import {
   MetroFlowWorkspaceSVG,
@@ -14,15 +14,195 @@ interface ProjectDetailModalProps {
   onNotice: (message: string) => void;
 }
 
+const SKILL_SANDBOX_OPTIONS = [
+  { id: 'python', label: 'Python', rec: 'Feature Engineering & Scikit-learn Pipelines' },
+  { id: 'ml', label: 'Machine Learning', rec: 'Cross-Validation & Hyperparameter Tuning' },
+  { id: 'sql', label: 'SQL', rec: 'Relational Data Cleaning & Query Optimization' },
+  { id: 'react', label: 'React', rec: 'Interactive ML Dashboards & REST Integration' },
+  { id: 'docker', label: 'Docker', rec: 'Containerized Model Inference & CI/CD' },
+] as const;
+
+const VISA_STAGES = [
+  { id: 'docs', label: 'Automated Document Verification', detail: 'Schema & attachment check passed' },
+  { id: 'valid', label: 'Streamlined Data Validation', detail: '+30% data accuracy consistency rule' },
+  { id: 'track', label: 'Real-Time Status Tracking', detail: '50–60% faster processing pipeline' },
+] as const;
+
+const METRO_ROUTES = [
+  { id: 'r1', route: 'Central Station → Tech Park', temporal: '08:30 AM Peak', spatial: 'Interchange Hub', flow: 'High Demand' },
+  { id: 'r2', route: 'Airport Terminal → City Junction', temporal: '02:15 PM Midday', spatial: 'Express Corridor', flow: 'Steady Flow' },
+  { id: 'r3', route: 'University Campus → Downtown', temporal: '06:00 PM Evening', spatial: 'Multi-Line Node', flow: 'Surge Window' },
+] as const;
+
+function ProjectInteractiveSandbox({ projectId }: { projectId: ProjectItem['id'] }) {
+  const [selectedSkills, setSelectedSkills] = useState<string[]>(['python', 'ml']);
+  const [activeVisaIds, setActiveVisaIds] = useState<string[]>(['docs', 'valid', 'track']);
+  const [routeId, setRouteId] = useState<string>('r1');
+
+  if (projectId === 'skill-sense-ai') {
+    const toggleSkill = (id: string) => {
+      setSelectedSkills((prev) =>
+        prev.includes(id) ? (prev.length > 1 ? prev.filter((s) => s !== id) : prev) : [...prev, id]
+      );
+    };
+    const activeRecs = SKILL_SANDBOX_OPTIONS.filter((o) => selectedSkills.includes(o.id));
+
+    return (
+      <div className="space-y-4 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-electric-700">
+            Interactive UI Preview · Skill Sense AI
+          </p>
+          <span className="rounded-full bg-electric-50 px-2.5 py-0.5 font-mono text-[9.5px] text-electric-700">
+            Client-side simulation
+          </span>
+        </div>
+        <p className="text-xs text-ink-600">
+          Select skills below to preview how the structured pipeline maps inputs to recommendations:
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {SKILL_SANDBOX_OPTIONS.map((opt) => {
+            const on = selectedSkills.includes(opt.id);
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => toggleSkill(opt.id)}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  on
+                    ? 'border-electric-600 bg-ink-950 text-white'
+                    : 'border-studio-line bg-studio-surface text-ink-700 hover:border-electric-400'
+                }`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+        <div className="space-y-2 rounded-xl border border-studio-line bg-studio-surface p-4">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-500">
+            Recommended Next Focus ({activeRecs.length} matched)
+          </p>
+          {activeRecs.map((item) => (
+            <div
+              key={item.id}
+              className="flex items-center gap-2.5 text-xs font-medium text-ink-950"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-electric-600" />
+              <span>{item.rec}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (projectId === 'visa-ai') {
+    const toggleStage = (id: string) => {
+      setActiveVisaIds((prev) =>
+        prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+      );
+    };
+
+    return (
+      <div className="space-y-4 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-lavender-600">
+            Interactive Workflow Preview · Visa Automation
+          </p>
+          <span className="rounded-full bg-lavender-50 px-2.5 py-0.5 font-mono text-[9.5px] text-lavender-600">
+            {activeVisaIds.length} / {VISA_STAGES.length} checks active
+          </span>
+        </div>
+        <div className="space-y-2.5">
+          {VISA_STAGES.map((stage) => {
+            const on = activeVisaIds.includes(stage.id);
+            return (
+              <button
+                key={stage.id}
+                type="button"
+                onClick={() => toggleStage(stage.id)}
+                className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors ${
+                  on
+                    ? 'border-electric-300 bg-electric-50/70 text-ink-950'
+                    : 'border-studio-line bg-studio-surface text-ink-500'
+                }`}
+              >
+                <div>
+                  <p className="text-xs font-bold">{stage.label}</p>
+                  <p className="mt-0.5 font-mono text-[10px]">{stage.detail}</p>
+                </div>
+                <span
+                  className={`rounded-full px-2.5 py-0.5 font-mono text-[9.5px] font-semibold ${
+                    on ? 'bg-electric-600 text-white' : 'bg-studio-muted text-ink-500'
+                  }`}
+                >
+                  {on ? 'ACTIVE' : 'OFF'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  const activeRoute = METRO_ROUTES.find((r) => r.id === routeId) ?? METRO_ROUTES[0];
+  return (
+    <div className="space-y-4 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-electric-700">
+          Interactive OD Pair Preview · MetroFlowNet
+        </p>
+        <span className="rounded-full bg-electric-50 px-2.5 py-0.5 font-mono text-[9.5px] text-electric-700">
+          Adaptive Feature Fusion
+        </span>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {METRO_ROUTES.map((r) => (
+          <button
+            key={r.id}
+            type="button"
+            onClick={() => setRouteId(r.id)}
+            className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+              r.id === routeId
+                ? 'border-electric-600 bg-ink-950 text-white'
+                : 'border-studio-line bg-studio-surface text-ink-700 hover:border-electric-400'
+            }`}
+          >
+            {r.route}
+          </button>
+        ))}
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl border border-studio-line bg-studio-surface p-3.5">
+          <p className="font-mono text-[9.5px] uppercase text-ink-400">Temporal Feature</p>
+          <p className="mt-1 text-xs font-bold text-ink-950">{activeRoute.temporal}</p>
+        </div>
+        <div className="rounded-xl border border-studio-line bg-studio-surface p-3.5">
+          <p className="font-mono text-[9.5px] uppercase text-ink-400">Spatial Feature</p>
+          <p className="mt-1 text-xs font-bold text-ink-950">{activeRoute.spatial}</p>
+        </div>
+        <div className="rounded-xl border border-electric-200 bg-electric-50/70 p-3.5">
+          <p className="font-mono text-[9.5px] uppercase text-electric-700">Fused OD Signal</p>
+          <p className="mt-1 text-xs font-bold text-electric-700">{activeRoute.flow}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectDetailModal({
   project,
   onClose,
   onNotice,
 }: ProjectDetailModalProps) {
   const [activeShot, setActiveShot] = useState(0);
+  const [mode, setMode] = useState<'diagram' | 'sandbox'>('diagram');
 
   useEffect(() => {
     setActiveShot(0);
+    setMode('diagram');
   }, [project?.id]);
 
   useEffect(() => {
@@ -80,19 +260,48 @@ export default function ProjectDetailModal({
             </button>
 
             <div className="clear-both p-6 pt-2 sm:p-8 sm:pt-3">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span
-                  className={`rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-semibold ${
-                    project.accent === 'lavender'
-                      ? 'bg-lavender-50 text-lavender-600 ring-1 ring-lavender-200'
-                      : 'bg-electric-50 text-electric-700 ring-1 ring-electric-200'
-                  }`}
-                >
-                  PROJECT {project.index}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-500">
-                  {project.category}
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-semibold ${
+                      project.accent === 'lavender'
+                        ? 'bg-lavender-50 text-lavender-600 ring-1 ring-lavender-200'
+                        : 'bg-electric-50 text-electric-700 ring-1 ring-electric-200'
+                    }`}
+                  >
+                    PROJECT {project.index}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-500">
+                    {project.category}
+                  </span>
+                </div>
+
+                {/* Visual / Interactive Sandbox toggle */}
+                <div className="inline-flex rounded-full border border-studio-line bg-studio-muted p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setMode('diagram')}
+                    className={`rounded-full px-3 py-1 font-mono text-[10.5px] font-semibold transition-colors ${
+                      mode === 'diagram'
+                        ? 'bg-studio-surface text-electric-700 shadow-sm'
+                        : 'text-ink-600 hover:text-ink-950'
+                    }`}
+                  >
+                    Visual Diagram
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMode('sandbox')}
+                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10.5px] font-semibold transition-colors ${
+                      mode === 'sandbox'
+                        ? 'bg-studio-surface text-electric-700 shadow-sm'
+                        : 'text-ink-600 hover:text-ink-950'
+                    }`}
+                  >
+                    <Sliders className="h-3 w-3" />
+                    Interactive Preview
+                  </button>
+                </div>
               </div>
 
               <h3
@@ -102,10 +311,12 @@ export default function ProjectDetailModal({
                 {project.title}
               </h3>
 
-              {/* Screenshot / SVG preview */}
+              {/* Screenshot / SVG preview OR Interactive Sandbox */}
               <div className="mt-6">
                 <div className="overflow-hidden rounded-2xl border border-studio-line bg-studio-muted">
-                  {project.screenshots.length > 0 ? (
+                  {mode === 'sandbox' ? (
+                    <ProjectInteractiveSandbox projectId={project.id} />
+                  ) : project.screenshots.length > 0 ? (
                     <img
                       src={project.screenshots[activeShot]?.src}
                       alt={project.screenshots[activeShot]?.caption || project.title}
@@ -120,7 +331,7 @@ export default function ProjectDetailModal({
                   )}
                 </div>
 
-                {project.screenshots.length > 0 && (
+                {mode === 'diagram' && project.screenshots.length > 0 && (
                   <div className="mt-3 flex flex-col gap-3">
                     <p className="text-xs text-ink-600">
                       {project.screenshots[activeShot]?.caption}
