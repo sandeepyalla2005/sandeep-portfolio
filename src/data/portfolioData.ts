@@ -159,9 +159,9 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    url: '', // Add verified LinkedIn URL here
-    handle: 'Add LinkedIn URL',
-    placeholderHint: 'Add your verified LinkedIn URL in src/data/portfolioData.ts.',
+    url: 'https://www.linkedin.com/in/yalla-sai-sandeep-a166a3425',
+    handle: 'linkedin.com/in/yalla-sai-sandeep-a166a3425',
+    placeholderHint: '',
   },
   {
     id: 'github',
@@ -173,9 +173,9 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'leetcode',
     label: 'LeetCode',
-    url: '', // Add verified LeetCode URL here
-    handle: 'Add LeetCode URL',
-    placeholderHint: 'Add your verified LeetCode URL in src/data/portfolioData.ts.',
+    url: 'https://leetcode.com/u/rE3jxSrscJ/',
+    handle: 'leetcode.com/u/rE3jxSrscJ',
+    placeholderHint: '',
   },
   {
     id: 'email',
